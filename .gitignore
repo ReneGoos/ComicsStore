@@ -260,6 +260,7 @@ paket-files/
 __pycache__/
 *.pyc
 *.rar
-/ComicsEntry/appsettings.debug.json
-/ComicsEntry/appsettings.json
-/ComicsEntry/appsettings.local.json
+
+# user
+appsettings.*.json
+appsettings.json

@@ -1,5 +1,6 @@
 ﻿using ComicsLibrary.ListViewModels;
 using ComicsLibrary.ViewModels;
+using ComicsLibrary.ViewModels.Interfaces;
 using ComicsStore.Data.Common;
 using ComicsStore.Data.Model;
 using ComicsStore.Data.Model.Interfaces;
@@ -38,15 +39,17 @@ public class ResolveDependencies
         _ = services.AddScoped<IBasicListViewModel<SeriesOutputModel>, SeriesListViewModel>();
         _ = services.AddScoped<IBasicListViewModel<StoryOutputModel>, StoryListViewModel>();
 
-        _ = services.AddTransient<ArtistViewModel>();
-        _ = services.AddTransient<BookViewModel>();
-        _ = services.AddTransient<CharacterViewModel>();
-        _ = services.AddTransient<CodeViewModel>();
-        _ = services.AddTransient<PublisherViewModel>();
-        _ = services.AddTransient<SeriesViewModel>();
-        _ = services.AddTransient<StoryViewModel>();
-        _ = services.AddTransient<InformationViewModel>();
-        _ = services.AddTransient<ReportViewModel>();
+        _ = services.AddTransient<IArtistViewModel,ArtistViewModel>();
+        _ = services.AddTransient<IDerivedArtistViewModel, ArtistViewModel>();
+        _ = services.AddTransient<IBookViewModel,BookViewModel>();
+        _ = services.AddTransient<ICharacterViewModel,CharacterViewModel>();
+        _ = services.AddTransient<ICodeViewModel,CodeViewModel>();
+        _ = services.AddTransient<IPublisherViewModel,PublisherViewModel>();
+        _ = services.AddTransient<ISeriesViewModel,SeriesViewModel>();
+        _ = services.AddTransient<IStoryViewModel,StoryViewModel>();
+        _ = services.AddTransient<IOriginStoryViewModel, StoryViewModel>();
+        _ = services.AddTransient<IInformationViewModel,InformationViewModel>();
+        _ = services.AddTransient<IReportViewModel,ReportViewModel>();
 
         _ = services.AddScoped<IArtistsService, ArtistsService>();
         _ = services.AddScoped<IBooksService, BooksService>();

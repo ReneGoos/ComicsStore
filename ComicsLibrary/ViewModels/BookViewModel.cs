@@ -3,6 +3,7 @@ using ComicsLibrary.Core;
 using ComicsLibrary.EditModels;
 using ComicsLibrary.ListViewModels;
 using ComicsLibrary.Navigation;
+using ComicsLibrary.ViewModels.Interfaces;
 using ComicsStore.Data.Common;
 using ComicsStore.Data.Model.Search;
 using ComicsStore.MiddleWare.Models.Input;
@@ -13,7 +14,7 @@ using System.Windows.Input;
 
 namespace ComicsLibrary.ViewModels;
 
-public class BookViewModel : BasicTableViewModel<IBooksService, BookInputModel, BookInputPatchModel, BookOutputModel, BasicSearch, BookEditModel>
+public class BookViewModel : BasicTableViewModel<IBooksService, BookInputModel, BookInputPatchModel, BookOutputModel, BasicSearch, BookEditModel>, IBookViewModel
 {
     private readonly IArtistsService _artistsService;
     private readonly IPublishersService _publishersService;
@@ -26,7 +27,7 @@ public class BookViewModel : BasicTableViewModel<IBooksService, BookInputModel, 
 
     public BookViewModel(IBooksService booksService,
         IArtistsService artistsService,
-        IPublishersService publishersService, 
+        IPublishersService publishersService,
         ISeriesService seriesService,
         IStoriesService storiesService,
         INavigationService navigationService,

@@ -3,6 +3,7 @@ using ComicsLibrary.Core;
 using ComicsLibrary.EditModels;
 using ComicsLibrary.ListViewModels;
 using ComicsLibrary.Navigation;
+using ComicsLibrary.ViewModels.Interfaces;
 using ComicsStore.Data.Common;
 using ComicsStore.Data.Model.Search;
 using ComicsStore.MiddleWare.Models.Input;
@@ -14,12 +15,12 @@ using System.Windows.Input;
 
 namespace ComicsLibrary.ViewModels;
 
-public class StoryViewModel : BasicTableViewModel<IStoriesService, 
-                                                  StoryInputModel, 
-                                                  StoryInputPatchModel, 
-                                                  StoryOutputModel, 
-                                                  StorySearch, 
-                                                  StoryEditModel>
+public class StoryViewModel : BasicTableViewModel<IStoriesService,
+                                                  StoryInputModel,
+                                                  StoryInputPatchModel,
+                                                  StoryOutputModel,
+                                                  StorySearch,
+                                                  StoryEditModel>, IStoryViewModel, IOriginStoryViewModel
 {
     public ICommand DeleteArtistFromListCommand { get; protected set; }
     public ICommand DeleteBookFromListCommand { get; protected set; }
@@ -40,7 +41,7 @@ public class StoryViewModel : BasicTableViewModel<IStoriesService,
 
     private void StoryViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == "Item" )
+        if (e.PropertyName == "Item")
         {
             _stories.LoadOriginStories();
             RaisePropertyChanged("OriginStories");
@@ -52,7 +53,7 @@ public class StoryViewModel : BasicTableViewModel<IStoriesService,
     public StoryViewModel(IStoriesService storiesService,
         IArtistsService artistsService,
         IBooksService booksService,
-        ICharactersService charactersService, 
+        ICharactersService charactersService,
         ICodesService codesService,
         INavigationService navigationService,
         IMapper mapper,
@@ -152,7 +153,7 @@ public class StoryViewModel : BasicTableViewModel<IStoriesService,
 
         _pinnedCodeId = Item.CodeId;
         _pinnedStoryType = Item.StoryType;
-        _pinnedLanguage =  Item.Language;
+        _pinnedLanguage = Item.Language;
     }
 
     protected override void AddPinnedLinks()
@@ -162,9 +163,9 @@ public class StoryViewModel : BasicTableViewModel<IStoriesService,
         foreach (var pinnedArtist in _pinnedArtists)
         {
             HandleArtist(pinnedArtist.ArtistId, null);
-            foreach ( var storyArtist in Item.StoryArtist )
+            foreach (var storyArtist in Item.StoryArtist)
             {
-                if ( storyArtist.ArtistId == pinnedArtist.ArtistId )
+                if (storyArtist.ArtistId == pinnedArtist.ArtistId)
                 {
                     storyArtist.ArtistType = pinnedArtist.ArtistType;
                 }

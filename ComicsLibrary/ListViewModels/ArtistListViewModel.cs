@@ -6,9 +6,9 @@ using ComicsStore.MiddleWare.Services.Interfaces;
 namespace ComicsLibrary.ListViewModels;
 
 public class ArtistListViewModel(IArtistsService itemService) : BasicListViewModel<IArtistsService,
-                                                    ArtistInputModel,
-                                                    ArtistInputModel,
-                                                    ArtistOutputModel,
-                                                    BasicSearch>(itemService)
+                                                                ArtistInputModel,
+                                                                ArtistInputModel,
+                                                                ArtistOutputModel,
+                                                                BasicSearch>(itemService)
 {
 }

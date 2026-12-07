@@ -10,15 +10,16 @@ using ComicsLibrary.Navigation;
 using ComicsStore.Data.Common;
 using SoftGoosR.Windows.Core;
 using ComicsLibrary.ListViewModels;
+using ComicsLibrary.ViewModels.Interfaces;
 
 namespace ComicsLibrary.ViewModels;
 
-public class ArtistViewModel : BasicTableViewModel<IArtistsService, 
-                                                    ArtistInputModel, 
-                                                    ArtistInputModel, 
-                                                    ArtistOutputModel, 
-                                                    BasicSearch, 
-                                                    ArtistEditModel>
+public class ArtistViewModel : BasicTableViewModel<IArtistsService,
+                                                    ArtistInputModel,
+                                                    ArtistInputModel,
+                                                    ArtistOutputModel,
+                                                    BasicSearch,
+                                                    ArtistEditModel>, IArtistViewModel, IDerivedArtistViewModel
 {
     private readonly IBooksService _booksService;
     private readonly IStoriesService _storiesService;

@@ -8,10 +8,8 @@ using ComicsStore.Data.Common;
 using ComicsStore.Data.Model.Search;
 using ComicsStore.MiddleWare.Common;
 using ComicsStore.MiddleWare.Models.Output;
-using ComicsStore.MiddleWare.Services;
 using ComicsStore.MiddleWare.Services.Interfaces;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using SoftGoosR.Common.Core;
 using SoftGoosR.Windows.Core;
 using System.Windows.Input;
@@ -33,17 +31,17 @@ public class ComicsViewModel : ObservableObject, IActivable
     public SeriesListViewModel SeriesListView { get; set;}
     public StoryListViewModel StoryListView { get; set; }
 
-    public ArtistViewModel ArtistView { get; private set; }
-    public ArtistViewModel PseudonymArtistView { get; private set; }
-    public BookViewModel BookView { get; private set; }
-    public CharacterViewModel CharacterView { get; private set; }
-    public CodeViewModel CodeView { get; private set; }
-    public PublisherViewModel PublisherView { get; private set; }
-    public SeriesViewModel SeriesView { get; private set; }
-    public StoryViewModel StoryView { get; private set; }
-    public StoryViewModel OriginStoryView { get; private set; }
-    public ReportViewModel ReportView { get; private set; }
-    public InformationViewModel InformationView { get; private set; }
+    public IArtistViewModel ArtistView { get; private set; }
+    public IDerivedArtistViewModel PseudonymArtistView { get; private set; }
+    public IBookViewModel BookView { get; private set; }
+    public ICharacterViewModel CharacterView { get; private set; }
+    public ICodeViewModel CodeView { get; private set; }
+    public IPublisherViewModel PublisherView { get; private set; }
+    public ISeriesViewModel SeriesView { get; private set; }
+    public IStoryViewModel StoryView { get; private set; }
+    public IOriginStoryViewModel OriginStoryView { get; private set; }
+    public IReportViewModel ReportView { get; private set; }
+    public IInformationViewModel InformationView { get; private set; }
 
     public List<string> Actives { get; set; }
     public List<string> BookTypes { get; set; }
@@ -211,7 +209,6 @@ public class ComicsViewModel : ObservableObject, IActivable
 
         InformationView = new InformationViewModel(informationViewService, mapper);
         ReportView = new ReportViewModel(exportBooksService, mapper);
-
 
         Languages = LanguageType.FillLanguages();
         Actives = FillEnum<Active>();

@@ -10,7 +10,7 @@ using System.Windows.Input;
 
 namespace ComicsLibrary.ViewModels;
 
-public class ReportViewModel : BasicEditModel
+public class ReportViewModel : BasicEditModel, IReportViewModel
 {
     private readonly IViewService _exportBooksService;
     private readonly IMapper _mapper;

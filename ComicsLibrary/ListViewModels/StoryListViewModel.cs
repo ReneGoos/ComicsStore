@@ -3,7 +3,6 @@ using ComicsStore.Data.Model.Search;
 using ComicsStore.MiddleWare.Models.Input;
 using ComicsStore.MiddleWare.Models.Output;
 using ComicsStore.MiddleWare.Services.Interfaces;
-using System.Windows.Documents;
 
 namespace ComicsLibrary.ListViewModels;
 
