@@ -39,17 +39,17 @@ public class ResolveDependencies
         _ = services.AddScoped<IBasicListViewModel<SeriesOutputModel>, SeriesListViewModel>();
         _ = services.AddScoped<IBasicListViewModel<StoryOutputModel>, StoryListViewModel>();
 
-        _ = services.AddTransient<IArtistViewModel,ArtistViewModel>();
-        _ = services.AddTransient<IDerivedArtistViewModel, ArtistViewModel>();
-        _ = services.AddTransient<IBookViewModel,BookViewModel>();
-        _ = services.AddTransient<ICharacterViewModel,CharacterViewModel>();
-        _ = services.AddTransient<ICodeViewModel,CodeViewModel>();
-        _ = services.AddTransient<IPublisherViewModel,PublisherViewModel>();
-        _ = services.AddTransient<ISeriesViewModel,SeriesViewModel>();
-        _ = services.AddTransient<IStoryViewModel,StoryViewModel>();
-        _ = services.AddTransient<IOriginStoryViewModel, StoryViewModel>();
-        _ = services.AddTransient<IInformationViewModel,InformationViewModel>();
-        _ = services.AddTransient<IReportViewModel,ReportViewModel>();
+        _ = services.AddScoped<IArtistViewModel,ArtistViewModel>();
+        _ = services.AddScoped<IDerivedArtistViewModel, ArtistViewModel>();
+        _ = services.AddScoped<IBookViewModel,BookViewModel>();
+        _ = services.AddScoped<ICharacterViewModel,CharacterViewModel>();
+        _ = services.AddScoped<ICodeViewModel,CodeViewModel>();
+        _ = services.AddScoped<IPublisherViewModel,PublisherViewModel>();
+        _ = services.AddScoped<ISeriesViewModel,SeriesViewModel>();
+        _ = services.AddScoped<IStoryViewModel,StoryViewModel>();
+        _ = services.AddScoped<IOriginStoryViewModel, StoryViewModel>();
+        _ = services.AddScoped<IInformationViewModel,InformationViewModel>();
+        _ = services.AddScoped<IReportViewModel,ReportViewModel>();
 
         _ = services.AddScoped<IArtistsService, ArtistsService>();
         _ = services.AddScoped<IBooksService, BooksService>();

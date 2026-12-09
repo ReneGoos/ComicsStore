@@ -21,6 +21,7 @@ public class BookViewModel : BasicTableViewModel<IBooksService, BookInputModel, 
     private readonly ISeriesService _seriesService;
     private readonly IStoriesService _storiesService;
 
+    public ICommand DeleteArtistFromListCommand { get; protected set; }
     public ICommand DeletePublisherFromListCommand { get; protected set; }
     public ICommand DeleteSeriesFromListCommand { get; protected set; }
     public ICommand DeleteStoryFromListCommand { get; protected set; }
@@ -34,6 +35,7 @@ public class BookViewModel : BasicTableViewModel<IBooksService, BookInputModel, 
         IMapper mapper,
         IBasicListViewModel<BookOutputModel> books) : base(booksService, navigationService, mapper, books)
     {
+        DeleteArtistFromListCommand = new RelayCommand<int?>(new Action<int?>(DeleteArtistFromList));
         DeletePublisherFromListCommand = new RelayCommand<int?>(new Action<int?>(DeletePublisherFromList));
         DeleteSeriesFromListCommand = new RelayCommand<int?>(new Action<int?>(DeleteSeriesFromList));
         DeleteStoryFromListCommand = new RelayCommand<int?>(new Action<int?>(DeleteStoryFromList));

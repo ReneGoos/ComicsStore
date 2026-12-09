@@ -11,6 +11,7 @@ public interface IBookViewModel : IBasicTableViewModel<BookEditModel, BookOutput
                                     IObservableObject,
                                     INotifyItemChanged
 {
+    ICommand DeleteArtistFromListCommand { get; }
     ICommand DeletePublisherFromListCommand { get; }
     ICommand DeleteSeriesFromListCommand { get; }
     ICommand DeleteStoryFromListCommand { get; }
