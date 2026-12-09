@@ -1,8 +1,11 @@
-﻿using ComicsStore.Data.Common;
+﻿using ComicsLibrary.Core;
+using ComicsStore.Data.Common;
 using ComicsStore.Data.Model.Output;
-using ComicsStore.MiddleWare.Common;
+using SoftGoosR.Common.Helpers;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
 using System.Text;
 
 namespace ComicsStore.MiddleWare.Reports;
@@ -12,6 +15,7 @@ public static class Reports
     public static string DataExport(List<ExportBook> stories)
     {
         var columnNames = @"""Title"",""Story number"",""Type"",""BookType"",""Character"",""Artist"",""Issue"",""Issue title"",""Language"",""Series"",""Publisher"",""Year"",""Purchase Date"",""Notes"",""Deleted""";
+        var shortNames = GetArtistTypesShortNames();
 
         Active deleted = default;
         string title = null;
@@ -72,6 +76,7 @@ public static class Reports
                         artists,
                         series,
                         publishers,
+                        shortNames,
                         exportText);
                 }
 
@@ -119,6 +124,7 @@ public static class Reports
                 artists,
                 series,
                 publishers,
+                shortNames,
                 exportText);
 
         //    .Visible = True
@@ -136,7 +142,24 @@ public static class Reports
         return input.Replace('"', '\'');
     }
 
-    private static ICollection<string> ArtistAndShortType(SortedList<string, ArtistType> artists)
+    private static IDictionary<ArtistType, string> GetArtistTypesShortNames()
+    {
+        var artistTypeShortNames = new Dictionary<ArtistType, string>();
+        var enumType = typeof(ArtistType);
+
+        foreach (var artistType in EnumHelper<ArtistType>.GetValues())        {
+            var memberInfos = enumType.GetMember(artistType.ToString());
+            var enumValueMemberInfo = memberInfos.FirstOrDefault(m => m.DeclaringType == enumType);
+            var valueAttributes = enumValueMemberInfo.GetCustomAttributes(typeof(ShortNameAttribute), false);
+            var shortName = valueAttributes.Length != 0 ? ((ShortNameAttribute)valueAttributes[0]).ShortName : memberInfos[0].Name[0].ToString();
+            artistTypeShortNames.Add(artistType, shortName);
+        }
+
+        return artistTypeShortNames;
+    }
+
+    private static ICollection<string> ArtistAndShortType(SortedList<string, ArtistType> artists,
+                                                          IDictionary<ArtistType, string> shortNames)
     {
         var results = new List<string>();
 
@@ -145,9 +168,9 @@ public static class Reports
             var result = Escape(artist.Key);
             var between = " ";
 
-            foreach (var name in EnumHelper<ArtistType>.GetNames(artist.Value))
+            foreach (var name in EnumHelper<ArtistType>.GetValues(artist.Value))
             {
-                result += between + name[0].ToString();
+                result += between + shortNames[name];
                 between = "+";
             }
 
@@ -170,21 +193,22 @@ public static class Reports
     }
 
     private static void AddToOutput(Active deleted,
-        string title,
-        string storyNumber,
-        StoryType storyType,
-        BookType bookType,
-        string bookIssue,
-        string bookIssueTitle,
-        string language,
-        string notes,
-        int bookYear,
-        DateTime purchaseDate,
-        SortedSet<string> characters,
-        SortedList<string, ArtistType> artists,
-        SortedSet<string> series,
-        SortedSet<string> publishers,
-        StringBuilder exportText)
+                                    string title,
+                                    string storyNumber,
+                                    StoryType storyType,
+                                    BookType bookType,
+                                    string bookIssue,
+                                    string bookIssueTitle,
+                                    string language,
+                                    string notes,
+                                    int bookYear,
+                                    DateTime purchaseDate,
+                                    SortedSet<string> characters,
+                                    SortedList<string, ArtistType> artists,
+                                    SortedSet<string> series,
+                                    SortedSet<string> publishers,
+                                    IDictionary<ArtistType, string> shortNames,
+                                    StringBuilder exportText)
     {
         _ = exportText.Append('"' + Escape(title) + '"' + ',');
         _ = exportText.Append('"' + storyNumber + '"' + ',');
@@ -192,7 +216,7 @@ public static class Reports
         _ = exportText.Append('"' + EnumHelper<BookType>.GetName(bookType) + '"' + ',');
 
         _ = exportText.Append('"' + String.Join(",", EscapeList(characters)) + '"' + ',');
-        _ = exportText.Append('"' + String.Join(",", ArtistAndShortType(artists)) + '"' + ',');
+        _ = exportText.Append('"' + String.Join(",", ArtistAndShortType(artists, shortNames)) + '"' + ',');
 
         _ = exportText.Append('"' + bookIssue?.ToString() + '"' + ',');
         _ = exportText.Append('"' + Escape(bookIssueTitle) + '"' + ',');

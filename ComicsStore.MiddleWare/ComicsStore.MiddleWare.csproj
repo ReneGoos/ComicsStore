@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\SoftGoosR\SoftGoosR.Common\SoftGoosR.Common.csproj" />
     <ProjectReference Include="..\ComicsStore.Data\ComicsStore.Data.csproj" />
   </ItemGroup>
 

@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using ComicsStore.Data.Model;
-using ComicsStore.MiddleWare.Common;
+using SoftGoosR.Common.Helpers;
 using ComicsStore.MiddleWare.Models.Input;
 using ComicsStore.MiddleWare.Models.Output;
 using ComicsStore.Data.Model.Search;

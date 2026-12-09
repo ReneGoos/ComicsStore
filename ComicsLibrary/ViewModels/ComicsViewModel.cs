@@ -1,17 +1,16 @@
 ﻿using AutoMapper;
 using ComicsLibrary.Core;
 using ComicsLibrary.EditModels;
-using ComicsLibrary.ListViewModels;
 using ComicsLibrary.Navigation;
 using ComicsLibrary.ViewModels.Interfaces;
 using ComicsStore.Data.Common;
 using ComicsStore.Data.Model.Search;
-using ComicsStore.MiddleWare.Common;
 using ComicsStore.MiddleWare.Models.Output;
 using ComicsStore.MiddleWare.Services.Interfaces;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using SoftGoosR.Common.Core;
+using SoftGoosR.Common.Helpers;
 using SoftGoosR.Windows.Core;
 using System.Windows.Input;
 

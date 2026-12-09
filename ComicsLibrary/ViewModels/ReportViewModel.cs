@@ -56,7 +56,7 @@ public class ReportViewModel : BasicEditModel, IReportViewModel
         {
             Filter = _itemFilter,
             Active = _active.HasValue ? (_active.Value ? ComicsStore.Data.Common.Active.active : ComicsStore.Data.Common.Active.deleted) : null
-        })); ; ;
+        }));
         PagingCollection = new PagingCollectionView<ReportEditModel>(list, 50);
     }
 
