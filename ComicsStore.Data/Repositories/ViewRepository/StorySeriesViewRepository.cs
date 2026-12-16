@@ -55,6 +55,8 @@ public class StorySeriesViewRepository(ComicsStoreDbContext context) : IViewRepo
                           StoryCode = storySeries.StoryCode,
                           Artist = storySeries.ArtistName,
                           ArtistType = storySeries.ArtistType == 0 ? ArtistType.translator : storySeries.ArtistType,
+                          BookArtist = storySeries.BookArtistName,
+                          BookArtistType = storySeries.BookArtistType == 0 ? null : storySeries.BookArtistType,
                           Issue = storySeries.Issue,
                           IssueTitle = storySeries.IssueTitle,
                           Language = storySeries.Language,

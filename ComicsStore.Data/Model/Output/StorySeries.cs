@@ -22,6 +22,9 @@ public class StorySeries : ResultView
     public int ArtistId { get; set; }
     public string ArtistName { get; set; }
     public ArtistType ArtistType { get; set; }
+    public int BookArtistId { get; set; }
+    public string BookArtistName { get; set; }
+    public ArtistType? BookArtistType { get; set; }
     public string Issue { get; set; }
     public string IssueTitle { get; set; }
     public string Language { get; set; }

@@ -14,7 +14,7 @@ public static class Reports
 {
     public static string DataExport(List<ExportBook> stories)
     {
-        var columnNames = @"""Title"",""Story number"",""Type"",""BookType"",""Character"",""Artist"",""Issue"",""Issue title"",""Language"",""Series"",""Publisher"",""Year"",""Purchase Date"",""Notes"",""Deleted""";
+        var columnNames = @"""Title"",""Story number"",""Type"",""BookType"",""Character"",""Artist"",""BookArtist"",""Issue"",""Issue title"",""Language"",""Series"",""Publisher"",""Year"",""Purchase Date"",""Notes"",""Deleted""";
         var shortNames = GetArtistTypesShortNames();
 
         Active deleted = default;
@@ -36,6 +36,7 @@ public static class Reports
 
         var characters = new SortedSet<string>();
         var artists = new SortedList<string, ArtistType>();
+        var bookArtists = new SortedList<string, ArtistType>();
         var series = new SortedSet<string>();
         var publishers = new SortedSet<string>();
 
@@ -51,6 +52,7 @@ public static class Reports
             {
                 _ = characters.Add(story.Character);
                 artists[story.Artist] = story.ArtistType;
+                bookArtists[story.Artist] = story.ArtistType;
                 bookIssue = story.Issue;
                 bookIssueTitle = story.IssueTitle;
                 language = story.Language;
@@ -74,6 +76,7 @@ public static class Reports
                         purchaseDate,
                         characters,
                         artists,
+                        bookArtists,
                         series,
                         publishers,
                         shortNames,
@@ -82,6 +85,7 @@ public static class Reports
 
                 characters = [];
                 artists = [];
+                bookArtists = [];
                 series = [];
                 publishers = [];
 
@@ -96,6 +100,10 @@ public static class Reports
                 if (story.Artist is not null && !artists.ContainsKey(story.Artist))
                 {
                     artists[story.Artist] = story.ArtistType;
+                }
+                if (story.BookArtist is not null && !bookArtists.ContainsKey(story.BookArtist) && story.BookArtistType.HasValue)
+                {
+                    bookArtists[story.BookArtist] = story.BookArtistType.Value;
                 }
                 bookIssue = story.Issue;
                 bookIssueTitle = story.IssueTitle;
@@ -122,6 +130,7 @@ public static class Reports
                 purchaseDate,
                 characters,
                 artists,
+                bookArtists,
                 series,
                 publishers,
                 shortNames,
@@ -205,6 +214,7 @@ public static class Reports
                                     DateTime purchaseDate,
                                     SortedSet<string> characters,
                                     SortedList<string, ArtistType> artists,
+                                    SortedList<string, ArtistType> bookArtists,
                                     SortedSet<string> series,
                                     SortedSet<string> publishers,
                                     IDictionary<ArtistType, string> shortNames,
@@ -217,6 +227,7 @@ public static class Reports
 
         _ = exportText.Append('"' + String.Join(",", EscapeList(characters)) + '"' + ',');
         _ = exportText.Append('"' + String.Join(",", ArtistAndShortType(artists, shortNames)) + '"' + ',');
+        _ = exportText.Append('"' + String.Join(",", ArtistAndShortType(bookArtists, shortNames)) + '"' + ',');
 
         _ = exportText.Append('"' + bookIssue?.ToString() + '"' + ',');
         _ = exportText.Append('"' + Escape(bookIssueTitle) + '"' + ',');

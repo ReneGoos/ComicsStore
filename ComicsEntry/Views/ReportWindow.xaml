@@ -125,6 +125,8 @@
                 <DataGridTextColumn Header="Character" Width="*" Binding="{Binding Character}"/>
                 <DataGridTextColumn Header="Artist" Width="*" Binding="{Binding Artist}"/>
                 <DataGridTextColumn Header="ArtistType" Width="*" Binding="{Binding ArtistType}"/>
+                <DataGridTextColumn Header="BookArtist" Width="*" Binding="{Binding BookArtist}"/>
+                <DataGridTextColumn Header="BookArtistType" Width="*" Binding="{Binding BookArtistType}"/>
                 <DataGridTextColumn Header="Issue" Width="*" Binding="{Binding Issue}"/>
                 <DataGridTextColumn Header="IssueTitle" Width="3*" Binding="{Binding IssueTitle}"/>
                 <DataGridTextColumn Header="Language" Width="*" Binding="{Binding Language}"/>

@@ -17,6 +17,8 @@ public class ReportEditModel : ObservableObject, ICollectionItem
     public string SeriesCode { get; set; }
     public string Artist { get; set; }
     public string ArtistType { get; set; }
+    public string BookArtist { get; set; }
+    public string BookArtistType { get; set; }
     public string Issue { get; set; }
     public string IssueTitle { get; set; }
     public string Language { get; set; }
