@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using ComicsLibrary.Core;
 using ComicsLibrary.EditModels;
+using ComicsLibrary.ListViewModels;
 using ComicsLibrary.Navigation;
+using ComicsLibrary.ViewModels.Interfaces;
 using ComicsStore.Data.Common;
 using ComicsStore.Data.Model.Search;
 using ComicsStore.MiddleWare.Models.Input;
@@ -13,19 +15,23 @@ using System.Windows.Input;
 
 namespace ComicsLibrary.ViewModels;
 
-public class StoryViewModel : BasicTableViewModel<IStoriesService, StoryInputModel, StoryInputPatchModel, StoryOutputModel, StorySearch, StoryEditModel>
+public class StoryViewModel : BasicTableViewModel<IStoriesService,
+                                                  StoryInputModel,
+                                                  StoryInputPatchModel,
+                                                  StoryOutputModel,
+                                                  StorySearch,
+                                                  StoryEditModel>, IStoryViewModel, IOriginStoryViewModel
 {
     public ICommand DeleteArtistFromListCommand { get; protected set; }
     public ICommand DeleteBookFromListCommand { get; protected set; }
     public ICommand DeleteCharacterFromListCommand { get; protected set; }
     public ICommand DeleteOriginFromListCommand { get; protected set; }
 
-    private ICollection<StoryOutputModel> _originStories;
     private readonly IArtistsService _artistsService;
     private readonly IBooksService _booksService;
     private readonly ICharactersService _charactersService;
     private readonly ICodesService _codesService;
-
+    private readonly StoryListViewModel _stories;
     private ICollection<StoryArtistEditModel> _pinnedArtists = [];
     private ICollection<int> _pinnedBooks = [];
     private ICollection<int> _pinnedCharacters = [];
@@ -35,19 +41,23 @@ public class StoryViewModel : BasicTableViewModel<IStoriesService, StoryInputMod
 
     private void StoryViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == "Items" )
+        if (e.PropertyName == "Item")
         {
-            GetOriginStories();
+            _stories.LoadOriginStories();
+            RaisePropertyChanged("OriginStories");
         }
     }
+
+    public IEnumerable<StoryOutputModel> OriginStories => _stories.OriginStories;
 
     public StoryViewModel(IStoriesService storiesService,
         IArtistsService artistsService,
         IBooksService booksService,
-        ICharactersService charactersService, 
+        ICharactersService charactersService,
         ICodesService codesService,
         INavigationService navigationService,
-        IMapper mapper) : base(storiesService, navigationService, mapper)
+        IMapper mapper,
+        IBasicListViewModel<StoryOutputModel> stories) : base(storiesService, navigationService, mapper, stories)
     {
         DeleteArtistFromListCommand = new RelayCommand<int?>(new Action<int?>(DeleteArtistFromList));
         DeleteBookFromListCommand = new RelayCommand<int?>(new Action<int?>(DeleteBookFromList));
@@ -59,40 +69,7 @@ public class StoryViewModel : BasicTableViewModel<IStoriesService, StoryInputMod
         _booksService = booksService;
         _charactersService = charactersService;
         _codesService = codesService;
-    }
-
-    public IEnumerable<StoryOutputModel> OriginStories
-    {
-        get
-        {
-            if (_originStories is null)
-            {
-                GetOriginStories();
-            }
-
-            return _originStories;
-        }
-        private set
-        {
-            if (value is null)
-            {
-                GetOriginStories();
-            }
-            else
-            {
-                _originStories = [.. value];
-            }
-
-            StoryOnlyEditModel.ListUpdating = true;
-            RaisePropertyChanged();
-            StoryOnlyEditModel.ListUpdating = false;
-        }
-    }
-
-    private void GetOriginStories()
-    {
-        OriginStories = _items.Where(item => item.OriginStoryId is null).OrderBy(item => item.Name);
-        //RaisePropertyChanged("OriginStories");
+        _stories = stories as StoryListViewModel;
     }
 
     public async void HandleArtist(int? artistId, int? oldArtistId)
@@ -141,6 +118,11 @@ public class StoryViewModel : BasicTableViewModel<IStoriesService, StoryInputMod
 
     public async void HandleOriginStory(int? originStoryId, int? oldOriginStoryId)
     {
+        if (originStoryId != oldOriginStoryId)
+        {
+            _stories.LoadOriginStories();
+            RaisePropertyChanged("OriginStories");
+        }
         var story = originStoryId.HasValue ? Mapper.Map<StoryOnlyEditModel>(await _itemService.GetAsync(originStoryId.Value)) : null;
         IsDirty |= Item.HandleOriginStory(oldOriginStoryId, story);
     }
@@ -171,7 +153,7 @@ public class StoryViewModel : BasicTableViewModel<IStoriesService, StoryInputMod
 
         _pinnedCodeId = Item.CodeId;
         _pinnedStoryType = Item.StoryType;
-        _pinnedLanguage =  Item.Language;
+        _pinnedLanguage = Item.Language;
     }
 
     protected override void AddPinnedLinks()
@@ -181,9 +163,9 @@ public class StoryViewModel : BasicTableViewModel<IStoriesService, StoryInputMod
         foreach (var pinnedArtist in _pinnedArtists)
         {
             HandleArtist(pinnedArtist.ArtistId, null);
-            foreach ( var storyArtist in Item.StoryArtist )
+            foreach (var storyArtist in Item.StoryArtist)
             {
-                if ( storyArtist.ArtistId == pinnedArtist.ArtistId )
+                if (storyArtist.ArtistId == pinnedArtist.ArtistId)
                 {
                     storyArtist.ArtistType = pinnedArtist.ArtistType;
                 }

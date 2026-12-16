@@ -20,6 +20,8 @@ public class ExportBook : ResultView
     public string StoryCode { get; set; }
     public string Artist { get; set; }
     public ArtistType ArtistType { get; set; }
+    public string BookArtist { get; set; }
+    public ArtistType? BookArtistType { get; set; }
     public string Issue { get; set; }
     [Column("Issue title")]
     public string IssueTitle { get; set; }

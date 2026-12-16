@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
 using ComicsEntry.Views;
+using ComicsLibrary.Common;
 using ComicsLibrary.Helpers;
 using ComicsLibrary.Navigation;
 using ComicsLibrary.ViewModels;
-using ComicsStore.MiddleWare.Common;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -20,14 +20,14 @@ public partial class App : Application
 
     public App(params string[] args)
     {
-        var setting = (args.Length == 0) ? "local" : args[0];
+        var dotSetting = (args.Length == 0) ? "" : $".{args[0]}";
 
         _host = Host.CreateDefaultBuilder()  // Use default settings
                                              //new HostBuilder()          // Initialize an empty HostBuilder
                 .ConfigureAppConfiguration((context, builder) =>
                 {
                     // Add other configuration files...
-                    _ = builder.AddJsonFile($"appsettings.{setting}.json", optional: true);
+                    _ = builder.AddJsonFile($"appsettings{dotSetting}.json", optional: true);
                 }).ConfigureServices((context, services) =>
                 {
                     ConfigureServices(context.Configuration, services);

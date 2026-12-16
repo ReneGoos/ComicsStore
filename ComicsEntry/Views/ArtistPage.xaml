@@ -36,7 +36,7 @@
                                    PageChain = "{Binding DataContext.PageChain, RelativeSource={RelativeSource AncestorType=Page}}"
                                    IsClean = "{Binding IsClean}"
                                    IsDirty = "{Binding IsDirty}"
-                                   Filter = "{Binding NameFilter}"
+                                   Filter = "{Binding ListItems.NameFilter}"
                                    NewCommand = "{Binding NewCommand}"
                                    SaveCommand = "{Binding SaveCommand}"
                                    UndoCommand = "{Binding UndoCommand}"
@@ -407,7 +407,7 @@
                                                 >
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Button Command="{Binding DataContext.ShowArtistInformationWindowCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                        <Button Command="{Binding DataContext.ShowBookInformationWindowCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                                     CommandParameter="{Binding BookId}"
                                                     Background="Transparent"
                                                     BorderThickness="0"
@@ -441,7 +441,7 @@
                                                       Text="{Binding ArtistType, 
                                                                 Converter={StaticResource ArrayConverter},
                                                                 ConverterParameter=EnumCheckedType}"
-                                                      IsEnabled="{Binding DataContext.OpenArtist, Converter={StaticResource NotConverter}, RelativeSource={RelativeSource AncestorType=Page}}">
+                                                      IsEnabled="{Binding DataContext.OpenBook, Converter={StaticResource NotConverter}, RelativeSource={RelativeSource AncestorType=Page}}">
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate DataType="{x:Type helpers:EnumCheckedType}">
                                                     <CheckBox Content="{Binding Name}"

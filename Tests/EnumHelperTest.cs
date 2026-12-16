@@ -1,5 +1,4 @@
 using ComicsStore.Data.Common;
-using ComicsStore.MiddleWare.Common;
 using Xunit;
 
 namespace ComicsStore.Tests;

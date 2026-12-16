@@ -1,4 +1,7 @@
-﻿namespace ComicsStore.Data.Common;
+﻿using ComicsLibrary.Core;
+using System.ComponentModel;
+
+namespace ComicsStore.Data.Common;
 
 public enum Active
 {
@@ -56,9 +59,14 @@ public enum ArtistType
     penciller = 4,
     inker = 8,
     colorist = 16,
+    [ShortName("mr")]
     master = 32,
     letterer = 64,
     translator = 128,
-    graphicdesign = 256,
-    editor = 512
+    [ShortName("gl")]
+    graphicslayout = 256,
+    [ShortName("ed")]
+    editor = 512,
+    [ShortName("cv")]
+    cover = 1024
 }

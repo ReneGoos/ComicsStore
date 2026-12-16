@@ -5,13 +5,13 @@ using ComicsLibrary.Navigation;
 using ComicsLibrary.ViewModels.Interfaces;
 using ComicsStore.Data.Common;
 using ComicsStore.Data.Model.Search;
-using ComicsStore.MiddleWare.Common;
 using ComicsStore.MiddleWare.Models.Output;
 using ComicsStore.MiddleWare.Services.Interfaces;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using SoftGoosR.Common.Core;
+using SoftGoosR.Common.Helpers;
 using SoftGoosR.Windows.Core;
-using System.Globalization;
 using System.Windows.Input;
 
 namespace ComicsLibrary.ViewModels;
@@ -21,18 +21,19 @@ public class ComicsViewModel : ObservableObject, IActivable
     private readonly ComicsStoreDbContext _comicsStoreDbContext;
     private readonly INavigationService _navigationService;
     private readonly IConfiguration _configuration;
+    private readonly IServiceProvider _serviceProvider;
 
-    public ArtistViewModel ArtistView { get; private set; }
-    public ArtistViewModel PseudonymArtistView { get; private set; }
-    public BookViewModel BookView { get; private set; }
-    public CharacterViewModel CharacterView { get; private set; }
-    public CodeViewModel CodeView { get; private set; }
-    public PublisherViewModel PublisherView { get; private set; }
-    public SeriesViewModel SeriesView { get; private set; }
-    public StoryViewModel StoryView { get; private set; }
-    public StoryViewModel OriginStoryView { get; private set; }
-    public ReportViewModel ReportView { get; private set; }
-    public InformationViewModel InformationView { get; private set; }
+    public IArtistViewModel ArtistView { get; private set; }
+    public IDerivedArtistViewModel PseudonymArtistView { get; private set; }
+    public IBookViewModel BookView { get; private set; }
+    public ICharacterViewModel CharacterView { get; private set; }
+    public ICodeViewModel CodeView { get; private set; }
+    public IPublisherViewModel PublisherView { get; private set; }
+    public ISeriesViewModel SeriesView { get; private set; }
+    public IStoryViewModel StoryView { get; private set; }
+    public IOriginStoryViewModel OriginStoryView { get; private set; }
+    public IReportViewModel ReportView { get; private set; }
+    public IInformationViewModel InformationView { get; private set; }
 
     public List<string> Actives { get; set; }
     public List<string> BookTypes { get; set; }
@@ -77,6 +78,7 @@ public class ComicsViewModel : ObservableObject, IActivable
     public ICommand ShowMainArtistFromArtistWindowCommand { get; protected set; }
     public ICommand ShowPseudonymArtistFromArtistWindowCommand { get; protected set; }
     public ICommand ShowBookFromArtistWindowCommand { get; protected set; }
+    public ICommand ShowBookFromPseudonymArtistWindowCommand { get; protected set; }
     public ICommand ShowBookFromPublisherWindowCommand { get; protected set; }
     public ICommand ShowBookFromSeriesWindowCommand { get; protected set; }
     public ICommand ShowBookFromOriginStoryWindowCommand { get; protected set; }
@@ -129,7 +131,8 @@ public class ComicsViewModel : ObservableObject, IActivable
         IInformationService informationViewService,
         IMapper mapper,
         INavigationService navigationService,
-        IConfiguration configuration) : base()
+        IConfiguration configuration,
+        IServiceProvider serviceProvider) : base()
     {
         _comicsStoreDbContext = comicsStoreDbContext;
 
@@ -139,24 +142,42 @@ public class ComicsViewModel : ObservableObject, IActivable
         _navigationService.PropertyChanged += NavigationService_PropertyChanged;
 
         _configuration = configuration;
-        ArtistView = new ArtistViewModel(artistsService, booksService, storiesService, navigationService, mapper);
+        _serviceProvider = serviceProvider;
+                
+        ArtistView = _serviceProvider.GetRequiredService<IArtistViewModel>();
+        BookView = _serviceProvider.GetRequiredService<IBookViewModel>();
+        CharacterView = _serviceProvider.GetRequiredService<ICharacterViewModel>();
+        CodeView = _serviceProvider.GetRequiredService<ICodeViewModel>();
+        PublisherView = _serviceProvider.GetRequiredService<IPublisherViewModel>();
+        SeriesView = _serviceProvider.GetRequiredService<ISeriesViewModel>();
+        StoryView = _serviceProvider.GetRequiredService<IStoryViewModel>();
+
+        PseudonymArtistView = _serviceProvider.GetRequiredService<IDerivedArtistViewModel>();
+        OriginStoryView = _serviceProvider.GetRequiredService<IOriginStoryViewModel>();
+
         ArtistView.ItemChanged += ArtistView_ItemChanged;
-        BookView = new BookViewModel(booksService, artistsService, publishersService, seriesService, storiesService, navigationService, mapper);
         BookView.ItemChanged += BookView_ItemChanged;
-        CharacterView = new CharacterViewModel(charactersService, storiesService, navigationService, mapper);
         CharacterView.ItemChanged += CharacterView_ItemChanged;
-        CodeView = new CodeViewModel(codesService, seriesService, storiesService, navigationService, mapper);
         CodeView.ItemChanged += CodeView_ItemChanged;
-        PublisherView = new PublisherViewModel(publishersService, booksService, navigationService, mapper);
         PublisherView.ItemChanged += PublisherView_ItemChanged;
-        SeriesView = new SeriesViewModel(seriesService, booksService, codesService, navigationService, mapper);
         SeriesView.ItemChanged += SeriesView_ItemChanged;
-        StoryView = new StoryViewModel(storiesService, artistsService, booksService, charactersService, codesService, navigationService, mapper);
         StoryView.ItemChanged += StoryView_ItemChanged;
 
-        PseudonymArtistView = new ArtistViewModel(artistsService, booksService, storiesService, navigationService, mapper);
         PseudonymArtistView.ItemChanged += PseudonymArtistView_ItemChanged;
-        OriginStoryView = new StoryViewModel(storiesService, artistsService, booksService, charactersService, codesService, navigationService, mapper);
+        OriginStoryView.ItemChanged += OriginStoryView_ItemChanged;
+
+        InformationView = _serviceProvider.GetRequiredService<IInformationViewModel>();
+        ReportView = _serviceProvider.GetRequiredService<IReportViewModel>();
+        
+        ArtistView.ItemChanged += ArtistView_ItemChanged;
+        BookView.ItemChanged += BookView_ItemChanged;
+        CharacterView.ItemChanged += CharacterView_ItemChanged;
+        CodeView.ItemChanged += CodeView_ItemChanged;
+        PublisherView.ItemChanged += PublisherView_ItemChanged;
+        SeriesView.ItemChanged += SeriesView_ItemChanged;
+        StoryView.ItemChanged += StoryView_ItemChanged;
+
+        PseudonymArtistView.ItemChanged += PseudonymArtistView_ItemChanged;
         OriginStoryView.ItemChanged += OriginStoryView_ItemChanged;
 
         InformationView = new InformationViewModel(informationViewService, mapper);
@@ -175,6 +196,7 @@ public class ComicsViewModel : ObservableObject, IActivable
         ShowMainArtistFromArtistWindowCommand = new RelayCommand<int?>(new Action<int?>(ShowMainArtistFromArtistWindow));
         ShowPseudonymArtistFromArtistWindowCommand = new RelayCommand<int?>(new Action<int?>(ShowPseudonymArtistFromArtistWindow));
         ShowBookFromArtistWindowCommand = new RelayCommand<int?>(new Action<int?>(ShowBookFromArtistWindow));
+        ShowBookFromPseudonymArtistWindowCommand = new RelayCommand<int?>(new Action<int?>(ShowBookFromPseudonymArtistWindow));
         ShowBookFromPublisherWindowCommand = new RelayCommand<int?>(new Action<int?>(ShowBookFromPublisherWindow));
         ShowBookFromSeriesWindowCommand = new RelayCommand<int?>(new Action<int?>(ShowBookFromSeriesWindow));
         ShowBookFromOriginStoryWindowCommand = new RelayCommand<int?>(new Action<int?>(ShowBookFromOriginStoryWindow));
@@ -450,22 +472,22 @@ public class ComicsViewModel : ObservableObject, IActivable
     }
     private void CheckArtistDuplicates()
     {
-        var artists = ArtistView.Items;
-        var artistsEquals = new Dictionary<int, int>();
+        //var artists = ArtistView.Items;
+        //var artistsEquals = new Dictionary<int, int>();
 
-        foreach (var artist in artists)
-        {
-            foreach (var artistCompare in artists)
-            {
-                if (artistCompare.Id > artist.Id && string.Compare(artistCompare.Name, artist.Name, CultureInfo.CurrentCulture, CompareOptions.IgnoreNonSpace | CompareOptions.IgnoreCase) == 0)
-                {
-                    artistsEquals.Add(artistCompare.Id, artist.Id);
-                }
-            }
-        }
+        //foreach (var artist in artists)
+        //{
+        //    foreach (var artistCompare in artists)
+        //    {
+        //        if (artistCompare.Id > artist.Id && string.Compare(artistCompare.Name, artist.Name, CultureInfo.CurrentCulture, CompareOptions.IgnoreNonSpace | CompareOptions.IgnoreCase) == 0)
+        //        {
+        //            artistsEquals.Add(artistCompare.Id, artist.Id);
+        //        }
+        //    }
+        //}
 
-        var count = artistsEquals.Count;
-        //return artistsEquals.Any();
+        //var count = artistsEquals.Count;
+        ////return artistsEquals.Any();
     }
 
     private async void ShowBookFromArtistWindow(int? itemId)
@@ -473,6 +495,13 @@ public class ComicsViewModel : ObservableObject, IActivable
         GetItem(BookView, itemId);
 
         _ = await _navigationService.ShowPageAsync(StoreWindows.Book, itemId, ArtistView.HandleBook);
+    }
+
+    private async void ShowBookFromPseudonymArtistWindow(int? itemId)
+    {
+        GetItem(BookView, itemId);
+
+        _ = await _navigationService.ShowPageAsync(StoreWindows.Book, itemId, PseudonymArtistView.HandleBook);
     }
 
     private async void ShowBookFromPublisherWindow(int? itemId)

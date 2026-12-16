@@ -1,18 +1,20 @@
 ﻿using AutoMapper;
+using ComicsLibrary.Core;
 using ComicsLibrary.EditModels;
+using ComicsLibrary.ListViewModels;
+using ComicsLibrary.Navigation;
+using ComicsLibrary.ViewModels.Interfaces;
+using ComicsStore.Data.Common;
+using ComicsStore.Data.Model.Search;
 using ComicsStore.MiddleWare.Models.Input;
 using ComicsStore.MiddleWare.Models.Output;
-using ComicsStore.Data.Model.Search;
 using ComicsStore.MiddleWare.Services.Interfaces;
-using ComicsLibrary.Navigation;
-using System.Windows.Input;
-using ComicsLibrary.Core;
-using ComicsStore.Data.Common;
 using SoftGoosR.Windows.Core;
+using System.Windows.Input;
 
 namespace ComicsLibrary.ViewModels;
 
-public class SeriesViewModel : BasicTableViewModel<ISeriesService, SeriesInputModel, SeriesInputModel, SeriesOutputModel, SeriesSearch, SeriesEditModel>
+public class SeriesViewModel : BasicTableViewModel<ISeriesService, SeriesInputModel, SeriesInputModel, SeriesOutputModel, SeriesSearch, SeriesEditModel>, ISeriesViewModel
 {
     private readonly IBooksService _booksService;
     private readonly ICodesService _codesService;
@@ -23,7 +25,8 @@ public class SeriesViewModel : BasicTableViewModel<ISeriesService, SeriesInputMo
         IBooksService booksService,
         ICodesService codesService,
         INavigationService navigationService,
-        IMapper mapper) : base(seriesService, navigationService, mapper)
+        IMapper mapper,
+        IBasicListViewModel<SeriesOutputModel> series) : base(seriesService, navigationService, mapper, series)
     {
         DeleteBookFromListCommand = new RelayCommand<int?>(new Action<int?>(DeleteBookFromList));
         _booksService = booksService;

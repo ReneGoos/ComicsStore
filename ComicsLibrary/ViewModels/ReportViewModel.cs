@@ -10,7 +10,7 @@ using System.Windows.Input;
 
 namespace ComicsLibrary.ViewModels;
 
-public class ReportViewModel : BasicEditModel
+public class ReportViewModel : BasicEditModel, IReportViewModel
 {
     private readonly IViewService _exportBooksService;
     private readonly IMapper _mapper;
@@ -56,7 +56,7 @@ public class ReportViewModel : BasicEditModel
         {
             Filter = _itemFilter,
             Active = _active.HasValue ? (_active.Value ? ComicsStore.Data.Common.Active.active : ComicsStore.Data.Common.Active.deleted) : null
-        })); ; ;
+        }));
         PagingCollection = new PagingCollectionView<ReportEditModel>(list, 50);
     }
 

@@ -8,9 +8,9 @@ using SoftGoosR.Windows.Core;
 using System.IO;
 using System.Windows.Input;
 
-namespace ComicsLibrary.ViewModels;
+namespace ComicsLibrary.ViewModels.Interfaces;
 
-public class InformationViewModel : BasicEditModel
+public class InformationViewModel : BasicEditModel, IInformationViewModel
 {
     private readonly IInformationService _informationViewService;
     private readonly IMapper _mapper;
@@ -110,8 +110,8 @@ public class InformationViewModel : BasicEditModel
         }
     }
 
-    public IdSearch Search 
-    { 
+    public IdSearch Search
+    {
         get => _search;
         set
         {
