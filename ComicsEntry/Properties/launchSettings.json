@@ -5,7 +5,7 @@
     },
     "ComicsEntry Debug": {
       "commandName": "Project",
-      "commandLineArgs": "debug"
+      "commandLineArgs": "local"
     }
   }
 }
